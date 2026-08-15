@@ -10,7 +10,7 @@ A **demo portfolio website** built using **Django**, created as part of my Djang
 
 ## 📖 About
 
-This is a personal portfolio site built with Django to showcase projects, skills, and contact information — while learning how a real-world Django project is structured and deployed.
+This portfolio site built only for Django Practice projects.
 
 The goal wasn't just to build a portfolio, but to **learn Django fundamentals** by building something practical:
 
