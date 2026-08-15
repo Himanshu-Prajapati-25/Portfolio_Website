@@ -2,7 +2,6 @@
 
 [![Django](https://img.shields.io/badge/Django-6.0.6-092E20?style=flat&logo=django&logoColor=white)](https://www.djangoproject.com/)
 [![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](#license)
 
 A **demo portfolio website** built using **Django**, created as part of my Django learning journey. This project helped me get hands-on with Django's core concepts — templates, URL routing, static file handling, and overall project structure.
 
