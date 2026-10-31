@@ -1,34 +1,316 @@
 {% extends "base.html" %}
 {% load static %}
+
 {% block extra_css %}
+<!-- Google Fonts & Font Awesome Icons -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="{% static 'css/contact.css' %}">
 {% endblock %}
+
 {% block content %}
-<section class="contact-details">
-    <h1>Contact Details</h1>
-    <ul>
-        <li>Phone No: 9936084538</li>
-        <li>Email: <a href="mailto:hp5122006@gmail.com">
-            hp5122006@gmail.com</a></li>
-        <li>Instagram: <a href="https://www.instagram.com/iam.himanshu.0/?hl=en">Click me</a></li>
-        <li>Linkedin: <a href="https://www.linkedin.com/in/himanshuprajapati2025/">Click me</a></li>
-        <li>GitHub: <a href="https://github.com/Himanshu-Prajapati-25">Click me</a></li>
-    </ul>
-</section>
-<section>
-    <div>Fill form to contact me</div>
-    <form method="POST">
-        {% csrf_token %}
-        <label for="name">Name</label>
-        <input type="text" id="name" placeholder="Your name" required><br>
-        
-        <label for="phone">Phone No</label>
-        <input type="tel" id="phone" placeholder="Enter phoneNo" required><br>
+<div class="cinematic-contact-wrapper">
+    <div class="cinematic-container">
 
-        <label for="email">Email</label>
-        <input type="email" id="email" placeholder="Enter email"><br>
+        <!-- Cinematic Hero Header -->
+        <header class="contact-hero-header">
+            <div class="status-beacon">
+                <span class="beacon-dot"></span>
+                <span>Transmissions Active • Open for Collaboration</span>
+            </div>
+            <h1>Let's Build Something Visionary</h1>
+            <p>
+                Have an ambitious idea, need high-performance Backend architecture, or looking to collaborate on AI-driven solutions? Reach out across any channel below.
+            </p>
+        </header>
 
-        <button type="submit">Submit</button>
-    </form>
-</section>
+        <!-- Cinematic Grid: Contact Card + Message Console -->
+        <div class="cinematic-grid">
+
+            <!-- LEFT: The Cinematic Identity & Contact Card -->
+            <div class="cinematic-card" id="contactCard">
+
+                <!-- Profile HUD Header -->
+                <div class="card-profile-header">
+                    <div class="avatar-wrapper">
+                        <div class="avatar-ring"></div>
+                        <img src="{% static 'images/photo.png' %}" alt="Himanshu Prajapati" class="avatar-img">
+                    </div>
+                    <div class="profile-meta">
+                        <h2>
+                            Himanshu Prajapati
+                            <i class="fa-solid fa-circle-check verified-badge" title="Verified Creator"></i>
+                        </h2>
+                        <div class="profile-tagline">
+                            <span>Backend & AI Engineer</span>
+                            <span class="team-pill">StackVolt⚡ Head</span>
+                        </div>
+                        <p class="profile-bio">
+                            Crafting scalable backend architectures, machine learning workflows, and innovative digital solutions.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Contact Detail Channels -->
+                <div class="contact-channels">
+
+                    <!-- Phone Channel -->
+                    <div class="channel-tile phone">
+                        <div class="channel-left">
+                            <div class="channel-icon">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div class="channel-info">
+                                <div class="channel-label">Direct Voice / WhatsApp</div>
+                                <a href="tel:+919936084538" class="channel-value">+91 9936084538</a>
+                            </div>
+                        </div>
+                        <div class="channel-actions">
+                            <a href="tel:+919936084538" class="action-btn primary" title="Call Now">
+                                <i class="fa-solid fa-phone-volume"></i>
+                                <span>Call</span>
+                            </a>
+                            <button type="button" class="action-btn secondary copy-trigger" data-copy="+919936084538" title="Copy Phone Number">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Email Channel -->
+                    <div class="channel-tile email">
+                        <div class="channel-left">
+                            <div class="channel-icon">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div class="channel-info">
+                                <div class="channel-label">Official Email</div>
+                                <a href="mailto:hp5122006@gmail.com" class="channel-value">hp5122006@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="channel-actions">
+                            <a href="mailto:hp5122006@gmail.com" class="action-btn primary" title="Send Email">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Mail</span>
+                            </a>
+                            <button type="button" class="action-btn secondary copy-trigger" data-copy="hp5122006@gmail.com" title="Copy Email">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Location Channel -->
+                    <div class="channel-tile location">
+                        <div class="channel-left">
+                            <div class="channel-icon">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div class="channel-info">
+                                <div class="channel-label">Base Location</div>
+                                <span class="channel-value">CCS University • Meerut, UP, India</span>
+                            </div>
+                        </div>
+                        <div class="channel-actions">
+                            <span class="team-pill" style="border-color: rgba(16,185,129,0.3); color:#34d399; background:rgba(16,185,129,0.1);">IST (UTC+5:30)</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Cinematic Social Dock -->
+                <div class="social-hub">
+                    <div class="social-hub-title">
+                        <span>Digital Frequency & Socials</span>
+                    </div>
+                    <div class="social-grid">
+                        <!-- LinkedIn -->
+                        <a href="https://www.linkedin.com/in/himanshuprajapati2025/" target="_blank" rel="noopener noreferrer" class="social-card linkedin">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                            <div class="social-meta-mobile">
+                                <div class="social-name">LinkedIn</div>
+                                <div class="social-action">Connect <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.65rem;"></i></div>
+                            </div>
+                        </a>
+
+                        <!-- GitHub -->
+                        <a href="https://github.com/Himanshu-Prajapati-25" target="_blank" rel="noopener noreferrer" class="social-card github">
+                            <i class="fa-brands fa-github"></i>
+                            <div class="social-meta-mobile">
+                                <div class="social-name">GitHub</div>
+                                <div class="social-action">Explore <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.65rem;"></i></div>
+                            </div>
+                        </a>
+
+                        <!-- Instagram -->
+                        <a href="https://www.instagram.com/iam.himanshu.0/?hl=en" target="_blank" rel="noopener noreferrer" class="social-card instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                            <div class="social-meta-mobile">
+                                <div class="social-name">Instagram</div>
+                                <div class="social-action">Follow <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.65rem;"></i></div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT: Cinematic Message Transmission Console -->
+            <div class="transmission-card" id="transmissionConsole">
+                <div>
+                    <div class="console-header">
+                        <div class="console-tag">
+                            <i class="fa-solid fa-bolt"></i> Direct Transmission Console
+                        </div>
+                        <h2>Drop a Message</h2>
+                        <p>Prefer writing directly? Dispatch your message below and it will route straight to my terminal.</p>
+                    </div>
+
+                    {% if success %}
+                    <div class="transmission-alert">
+                        <i class="fa-solid fa-circle-check" style="font-size: 1.3rem;"></i>
+                        <div>
+                            <strong>Transmission Received!</strong> Thank you {{ name|default:"friend" }}, I will review your message and reply promptly.
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <form method="POST" class="transmission-form" id="contactForm">
+                        {% csrf_token %}
+
+                        <!-- Full Name -->
+                        <div class="input-group">
+                            <label for="id_name" class="input-label">
+                                <span>Your Full Name</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-user input-icon"></i>
+                                <input type="text" name="name" id="id_name" class="form-control" placeholder="e.g. Alex Turing" required>
+                            </div>
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div class="input-group">
+                            <label for="id_phone" class="input-label">
+                                <span>Contact Number</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-phone input-icon"></i>
+                                <input type="tel" name="phone" id="id_phone" class="form-control" placeholder="e.g. +91 98765 43210" required>
+                            </div>
+                        </div>
+
+                        <!-- Email Address -->
+                        <div class="input-group">
+                            <label for="id_email" class="input-label">
+                                <span>Email Address</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-envelope input-icon"></i>
+                                <input type="email" name="email" id="id_email" class="form-control" placeholder="e.g. alex@example.com" required>
+                            </div>
+                        </div>
+
+                        <!-- Message -->
+                        <div class="input-group">
+                            <label for="id_message" class="input-label">
+                                <span>Message / Project Brief</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-comment-dots input-icon" style="top: 18px;"></i>
+                                <textarea name="message" id="id_message" rows="3" class="form-control" placeholder="Tell me about your project, idea, or inquiry..."></textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-transmit">
+                            <span>Dispatch Transmission</span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="response-guarantee">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Privacy guaranteed • Typically responds within a few hours</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Floating Cinematic Copy Toast Notification -->
+<div class="cinematic-toast" id="copyToast">
+    <i class="fa-solid fa-clipboard-check"></i>
+    <span id="toastMessage">Copied to clipboard!</span>
+</div>
+
+<!-- Interactive Cinematic Scripts -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // Copy-to-clipboard functionality
+    const copyButtons = document.querySelectorAll('.copy-trigger');
+    const toast = document.getElementById('copyToast');
+    const toastMessage = document.getElementById('toastMessage');
+    let toastTimeout = null;
+
+    function showToast(text) {
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastMessage.textContent = text;
+        toast.classList.add('show');
+        toastTimeout = setTimeout(() => {
+            toast.classList.remove('show');
+        }, 2500);
+    }
+
+    copyButtons.forEach(btn => {
+        btn.addEventListener('click', function () {
+            const textToCopy = this.getAttribute('data-copy');
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    showToast('Copied: ' + textToCopy);
+                }).catch(() => fallbackCopy(textToCopy));
+            } else {
+                fallbackCopy(textToCopy);
+            }
+        });
+    });
+
+    function fallbackCopy(text) {
+        const tempInput = document.createElement('input');
+        tempInput.value = text;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+            document.execCommand('copy');
+            showToast('Copied: ' + text);
+        } catch (err) {
+            showToast('Failed to copy');
+        }
+        document.body.removeChild(tempInput);
+    }
+
+    // Subtle 3D Card Hover Depth Effect on Desktop
+    if (window.matchMedia('(min-width: 992px)').matches) {
+        const cards = document.querySelectorAll('.cinematic-card, .transmission-card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', function (e) {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -4;
+                const rotateY = ((x - centerX) / centerX) * 4;
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+            });
+
+            card.addEventListener('mouseleave', function () {
+                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
+            });
+        });
+    }
+});
+</script>
 {% endblock %}

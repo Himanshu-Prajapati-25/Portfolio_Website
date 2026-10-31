@@ -6,4 +6,6 @@ urlpatterns =[
     path('about/', views.about, name="about"),
     path('contact/', views.contact, name="contact"),
     
+    path('hackathons/', views.hackathons, name="hackathons"),
+    path('skills/', views.skills, name="skills"),
 ]
