@@ -143,27 +143,23 @@
    ========================================================== */
 
 .cinematic-card {
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
+    background: linear-gradient(165deg, rgba(17, 24, 39, 0.92) 0%, rgba(11, 16, 29, 0.96) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 24px;
     padding: 38px;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
     box-shadow: 
-        0 25px 60px rgba(0, 0, 0, 0.5),
-        inset 0 1px 0 rgba(255, 255, 255, 0.1),
-        inset 0 0 20px rgba(0, 212, 255, 0.05);
+        0 20px 50px -10px rgba(0, 0, 0, 0.7),
+        0 0 0 1px rgba(255, 255, 255, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
     position: relative;
     overflow: hidden;
-    transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    transform: none !important;
 }
 
 .cinematic-card:hover {
-    border-color: var(--card-hover-border);
-    box-shadow: 
-        0 30px 70px rgba(0, 0, 0, 0.6),
-        0 0 40px rgba(0, 212, 255, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transform: none !important;
 }
 
 /* Top Holographic Sheen Line */
@@ -174,8 +170,8 @@
     left: 10%;
     right: 10%;
     height: 1px;
-    background: linear-gradient(90deg, transparent, var(--accent-cyan), #a855f7, transparent);
-    opacity: 0.8;
+    background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.7), rgba(168, 85, 247, 0.7), transparent);
+    opacity: 0.9;
 }
 
 /* Profile Section Header */
@@ -191,22 +187,17 @@
 
 .avatar-wrapper {
     position: relative;
-    width: 90px;
-    height: 90px;
+    width: 86px;
+    height: 86px;
     flex-shrink: 0;
 }
 
 .avatar-ring {
     position: absolute;
-    inset: -4px;
+    inset: -3px;
     border-radius: 50%;
-    background: conic-gradient(from 0deg, #00d4ff, #8b5cf6, #ec4899, #00d4ff);
-    animation: rotateAura 6s linear infinite;
-    filter: blur(1px);
-}
-
-@keyframes rotateAura {
-    100% { transform: rotate(360deg); }
+    background: linear-gradient(135deg, #00d4ff, #3b82f6, #8b5cf6);
+    box-shadow: 0 0 16px rgba(0, 212, 255, 0.3);
 }
 
 .avatar-img {
@@ -215,9 +206,22 @@
     height: 100%;
     border-radius: 50%;
     object-fit: cover;
-    border: 3px solid #0b1120;
+    border: 2.5px solid #0b1120;
     background-color: #1e293b;
     z-index: 1;
+}
+
+.avatar-status-badge {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 15px;
+    height: 15px;
+    background-color: #10b981;
+    border: 2.5px solid #0b1120;
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+    z-index: 2;
 }
 
 .profile-meta h2 {
@@ -226,7 +230,7 @@
     font-weight: 700;
     color: #ffffff;
     letter-spacing: -0.3px;
-    margin-bottom: 5px;
+    margin-bottom: 6px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -238,14 +242,30 @@
 }
 
 .profile-tagline {
-    font-size: 0.95rem;
-    font-weight: 500;
-    color: #38bdf8;
     margin-bottom: 8px;
     display: flex;
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
+}
+
+.role-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(14, 165, 233, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    color: #38bdf8;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.role-pill i {
+    color: #00d4ff;
+    font-size: 0.75rem;
 }
 
 .team-pill {
@@ -262,7 +282,7 @@
 .profile-bio {
     font-size: 0.88rem;
     color: var(--text-secondary);
-    line-height: 1.5;
+    line-height: 1.55;
 }
 
 /* ==========================================================
@@ -280,20 +300,18 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 16px 20px;
-    background: rgba(30, 41, 59, 0.45);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: 16px;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 14px 18px;
+    background: rgba(22, 30, 49, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    transition: background 0.25s ease, border-color 0.25s ease;
     position: relative;
     overflow: hidden;
 }
 
 .channel-tile:hover {
-    background: rgba(30, 41, 59, 0.75);
-    border-color: rgba(0, 212, 255, 0.35);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3), 0 0 15px rgba(0, 212, 255, 0.1);
+    background: rgba(28, 38, 62, 0.7);
+    border-color: rgba(56, 189, 248, 0.25);
 }
 
 .channel-tile::before {
@@ -464,21 +482,21 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 16px 10px;
-    background: rgba(30, 41, 59, 0.4);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    border-radius: 16px;
+    padding: 14px 10px;
+    background: rgba(22, 30, 49, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
     text-decoration: none;
     color: var(--text-primary);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.25s ease;
     position: relative;
     overflow: hidden;
 }
 
 .social-card i {
-    font-size: 1.6rem;
-    margin-bottom: 8px;
-    transition: transform 0.3s, filter 0.3s;
+    font-size: 1.5rem;
+    margin-bottom: 7px;
+    transition: transform 0.25s, filter 0.25s;
 }
 
 .social-card .social-name {
@@ -491,37 +509,37 @@
     font-size: 0.72rem;
     color: var(--text-muted);
     letter-spacing: 0.5px;
-    transition: color 0.3s;
+    transition: color 0.25s;
 }
 
 /* LinkedIn Theme */
 .social-card.linkedin:hover {
     background: rgba(10, 102, 194, 0.18);
-    border-color: rgba(10, 102, 194, 0.6);
-    transform: translateY(-4px);
-    box-shadow: 0 10px 25px rgba(10, 102, 194, 0.3);
+    border-color: rgba(10, 102, 194, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(10, 102, 194, 0.25);
 }
 .social-card.linkedin i { color: #0a66c2; }
-.social-card.linkedin:hover i { transform: scale(1.15); filter: drop-shadow(0 0 10px #0a66c2); }
+.social-card.linkedin:hover i { transform: scale(1.1); filter: drop-shadow(0 0 10px #0a66c2); }
 .social-card.linkedin:hover .social-action { color: #38bdf8; }
 
 /* GitHub Theme */
 .social-card.github:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.4);
-    transform: translateY(-4px);
-    box-shadow: 0 10px 25px rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.1);
 }
 .social-card.github i { color: #f8fafc; }
-.social-card.github:hover i { transform: scale(1.15); filter: drop-shadow(0 0 10px #ffffff); }
+.social-card.github:hover i { transform: scale(1.1); filter: drop-shadow(0 0 10px #ffffff); }
 .social-card.github:hover .social-action { color: #ffffff; }
 
 /* Instagram Theme */
 .social-card.instagram:hover {
     background: rgba(225, 48, 108, 0.15);
-    border-color: rgba(225, 48, 108, 0.6);
-    transform: translateY(-4px);
-    box-shadow: 0 10px 25px rgba(225, 48, 108, 0.3);
+    border-color: rgba(225, 48, 108, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(225, 48, 108, 0.25);
 }
 .social-card.instagram i {
     background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
@@ -536,30 +554,26 @@
    ========================================================== */
 
 .transmission-card {
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
+    background: linear-gradient(165deg, rgba(17, 24, 39, 0.92) 0%, rgba(11, 16, 29, 0.96) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 24px;
     padding: 38px;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
     box-shadow: 
-        0 25px 60px rgba(0, 0, 0, 0.5),
-        inset 0 1px 0 rgba(255, 255, 255, 0.1),
-        inset 0 0 20px rgba(139, 92, 246, 0.05);
+        0 20px 50px -10px rgba(0, 0, 0, 0.7),
+        0 0 0 1px rgba(255, 255, 255, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
     position: relative;
     overflow: hidden;
-    transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    transform: none !important;
 }
 
 .transmission-card:hover {
-    border-color: rgba(139, 92, 246, 0.5);
-    box-shadow: 
-        0 30px 70px rgba(0, 0, 0, 0.6),
-        0 0 40px rgba(139, 92, 246, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transform: none !important;
 }
 
 .transmission-card::before {
@@ -569,8 +583,8 @@
     left: 10%;
     right: 10%;
     height: 1px;
-    background: linear-gradient(90deg, transparent, #a855f7, var(--accent-cyan), transparent);
-    opacity: 0.8;
+    background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.7), rgba(0, 212, 255, 0.7), transparent);
+    opacity: 0.9;
 }
 
 .console-header {

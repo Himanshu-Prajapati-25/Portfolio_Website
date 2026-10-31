@@ -20,7 +20,7 @@
                 <span class="beacon-dot"></span>
                 <span>Transmissions Active • Open for Collaboration</span>
             </div>
-            <h1>Let's Build Something Visionary</h1>
+            <h1>Let's Build Together</h1>
             <p>
                 Have an ambitious idea, need high-performance Backend architecture, or looking to collaborate on AI-driven solutions? Reach out across any channel below.
             </p>
@@ -37,6 +37,7 @@
                     <div class="avatar-wrapper">
                         <div class="avatar-ring"></div>
                         <img src="{% static 'images/photo.png' %}" alt="Himanshu Prajapati" class="avatar-img">
+                        <span class="avatar-status-badge" title="Online / Available"></span>
                     </div>
                     <div class="profile-meta">
                         <h2>
@@ -44,8 +45,7 @@
                             <i class="fa-solid fa-circle-check verified-badge" title="Verified Creator"></i>
                         </h2>
                         <div class="profile-tagline">
-                            <span>Backend & AI Engineer</span>
-                            <span class="team-pill">StackVolt⚡ Head</span>
+                            <span class="role-pill"><i class="fa-solid fa-code"></i> Backend & AI Engineer</span>
                         </div>
                         <p class="profile-bio">
                             Crafting scalable backend architectures, machine learning workflows, and innovative digital solutions.
@@ -266,12 +266,29 @@ document.addEventListener('DOMContentLoaded', function () {
     copyButtons.forEach(btn => {
         btn.addEventListener('click', function () {
             const textToCopy = this.getAttribute('data-copy');
+            const icon = this.querySelector('i');
+            const originalClass = icon ? icon.className : '';
+
+            function markSuccess() {
+                showToast('Copied: ' + textToCopy);
+                if (icon) {
+                    icon.className = 'fa-solid fa-check';
+                    setTimeout(() => {
+                        icon.className = originalClass;
+                    }, 1500);
+                }
+            }
+
             if (navigator.clipboard && window.isSecureContext) {
                 navigator.clipboard.writeText(textToCopy).then(() => {
-                    showToast('Copied: ' + textToCopy);
-                }).catch(() => fallbackCopy(textToCopy));
+                    markSuccess();
+                }).catch(() => {
+                    fallbackCopy(textToCopy);
+                    markSuccess();
+                });
             } else {
                 fallbackCopy(textToCopy);
+                markSuccess();
             }
         });
     });
@@ -283,33 +300,10 @@ document.addEventListener('DOMContentLoaded', function () {
         tempInput.select();
         try {
             document.execCommand('copy');
-            showToast('Copied: ' + text);
         } catch (err) {
             showToast('Failed to copy');
         }
         document.body.removeChild(tempInput);
-    }
-
-    // Subtle 3D Card Hover Depth Effect on Desktop
-    if (window.matchMedia('(min-width: 992px)').matches) {
-        const cards = document.querySelectorAll('.cinematic-card, .transmission-card');
-        cards.forEach(card => {
-            card.addEventListener('mousemove', function (e) {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-                const rotateX = ((y - centerY) / centerY) * -4;
-                const rotateY = ((x - centerX) / centerX) * 4;
-
-                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-            });
-
-            card.addEventListener('mouseleave', function () {
-                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
-            });
-        });
     }
 });
 </script>
