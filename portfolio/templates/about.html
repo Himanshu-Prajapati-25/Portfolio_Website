@@ -1,10 +1,83 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>About - Portfolio</title>
-</head>
-<body>
-    <h1>About Me</h1>
-    <p>This page contains information about me.</p>
-</body>
-</html>
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About | Portfolio{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="about-page">
+    <section class="about-hero" aria-labelledby="about-title">
+        <div class="about-hero-copy">
+            <p class="about-eyebrow">A little about me</p>
+            <h1 id="about-title">Building thoughtful technology, one idea at a time.</h1>
+            <p class="about-intro">
+                I’m Himanshu Prajapati, a backend and AI engineer interested in creating
+                dependable software and practical, intelligent solutions. I enjoy turning
+                complex ideas into products that are useful, scalable, and clear to work with.
+            </p>
+            <div class="about-actions">
+                <a class="about-button about-button-primary" href="{% url 'contact' %}">Get in touch</a>
+                <a class="about-button about-button-secondary" href="{% static 'images/resume.pdf' %}" target="_blank" rel="noopener noreferrer">
+                    View my resume <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </div>
+        <figure class="about-portrait">
+            <img src="{% static 'images/photo.png' %}" alt="Portrait of Himanshu Prajapati">
+            <figcaption>
+                <span class="about-portrait-name">Himanshu Prajapati</span>
+                <span>Backend &amp; AI Engineer</span>
+            </figcaption>
+        </figure>
+    </section>
+
+    <section class="about-details" aria-label="About my work">
+        <article class="about-story">
+            <p class="about-eyebrow">What I do</p>
+            <h2>Curiosity meets engineering</h2>
+            <p>
+                My work brings together backend engineering, machine learning, and a
+                curiosity for solving real problems. I care about the foundations behind
+                a good product: thoughtful architecture, maintainable code, and a smooth
+                experience for the people who use it.
+            </p>
+            <p>
+                Based in Meerut, India, I’m always learning, building, and looking for
+                meaningful opportunities to collaborate.
+            </p>
+        </article>
+
+        <aside class="about-focus" aria-labelledby="focus-title">
+            <p class="about-eyebrow">Areas of focus</p>
+            <h2 id="focus-title">Where I bring ideas to life</h2>
+            <ul>
+                <li>
+                    <span class="about-focus-number" aria-hidden="true">01</span>
+                    <span><strong>Backend systems</strong><small>Reliable services and scalable architecture</small></span>
+                </li>
+                <li>
+                    <span class="about-focus-number" aria-hidden="true">02</span>
+                    <span><strong>AI &amp; machine learning</strong><small>Practical intelligent workflows and solutions</small></span>
+                </li>
+                <li>
+                    <span class="about-focus-number" aria-hidden="true">03</span>
+                    <span><strong>Continuous learning</strong><small>Exploring ideas through hands-on projects</small></span>
+                </li>
+            </ul>
+        </aside>
+    </section>
+
+    <section class="about-callout" aria-labelledby="collaborate-title">
+        <div>
+            <p class="about-eyebrow">Have an idea in mind?</p>
+            <h2 id="collaborate-title">Let’s make something meaningful.</h2>
+        </div>
+        <a class="about-button about-button-primary" href="{% url 'contact' %}">
+            Start a conversation <span aria-hidden="true">→</span>
+        </a>
+    </section>
+</div>
+{% endblock %}
